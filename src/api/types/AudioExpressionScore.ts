@@ -7,6 +7,6 @@ import type * as ExpressionMeasurement from "../index.js";
  */
 export interface AudioExpressionScore {
     name: ExpressionMeasurement.AudioExpressionName;
-    /** The probability that this expression is present, rounded to four decimal places. */
+    /** The model's score for this expression, between 0 and 1, rounded to four decimal places. Not a calibrated probability. */
     probability: number;
 }

@@ -8,7 +8,6 @@ import { toJson } from "../../../../core/json.js";
 import * as environments from "../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import { RealtimeWebSocket } from "../../../../reconnect/RealtimeWebSocket.js";
 import * as serializers from "../../../../serialization/index.js";
 import * as ExpressionMeasurement from "../../../index.js";
 import { VideoSocket } from "./Socket.js";
@@ -33,7 +32,7 @@ export declare namespace VideoClient {
         connectionTimeoutInSeconds?: number;
         /** A signal to abort the WebSocket connection. */
         abortSignal?: AbortSignal;
-        /** Decides whether a server close event should trigger a reconnect. Not consulted for connection errors, timeouts, or internal closes. Return false to treat the close as terminal. A close after `session.close` was sent never reconnects. Defaults to reconnecting after a `session.closed` with reason `server_shutdown`, and after close codes 1001, 1006, 1011, 1012 and 1013. */
+        /** Decides whether a server close event should trigger a reconnect. Not consulted for connection errors, timeouts, or internal closes. Return false to treat the close as terminal. Defaults to reconnecting on any server close code other than 1000. */
         shouldReconnect?: (event: core.CloseEvent) => boolean;
     }
 }
@@ -82,6 +81,7 @@ export class VideoClient {
      *
      * @throws {@link ExpressionMeasurement.BadRequestError}
      * @throws {@link ExpressionMeasurement.UnauthorizedError}
+     * @throws {@link ExpressionMeasurement.PaymentRequiredError}
      * @throws {@link ExpressionMeasurement.ForbiddenError}
      * @throws {@link ExpressionMeasurement.MethodNotAllowedError}
      * @throws {@link ExpressionMeasurement.ContentTooLargeError}
@@ -183,6 +183,17 @@ export class VideoClient {
                         }),
                         _response.rawResponse,
                     );
+                case 402:
+                    throw new ExpressionMeasurement.PaymentRequiredError(
+                        serializers.ErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 403:
                     throw new ExpressionMeasurement.ForbiddenError(
                         serializers.ErrorBody.parseOrThrow(_response.error.body, {
@@ -274,7 +285,7 @@ export class VideoClient {
         } = args;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: Record<string, unknown> = mergeHeaders(_authRequest.headers, this._options?.headers, headers);
-        const socket = new RealtimeWebSocket("video", {
+        const socket = new core.ReconnectingWebSocket({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (
