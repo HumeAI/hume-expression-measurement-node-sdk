@@ -179,6 +179,50 @@ describe("RunsClient", () => {
             request_id: "request_id",
         };
 
+        server.mockEndpoint().get("/v1/expression/run").respondWith().statusCode(402).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.runs.list();
+        }).rejects.toThrow(ExpressionMeasurement.PaymentRequiredError);
+    });
+
+    test("list (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new ExpressionMeasurementClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            type: "error",
+            code: "message_invalid",
+            message: "message",
+            request_id: "request_id",
+        };
+
+        server.mockEndpoint().get("/v1/expression/run").respondWith().statusCode(403).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.runs.list();
+        }).rejects.toThrow(ExpressionMeasurement.ForbiddenError);
+    });
+
+    test("list (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new ExpressionMeasurementClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            type: "error",
+            code: "message_invalid",
+            message: "message",
+            request_id: "request_id",
+        };
+
         server.mockEndpoint().get("/v1/expression/run").respondWith().statusCode(405).jsonBody(rawResponseBody).build();
 
         await expect(async () => {
@@ -186,7 +230,7 @@ describe("RunsClient", () => {
         }).rejects.toThrow(ExpressionMeasurement.MethodNotAllowedError);
     });
 
-    test("list (5)", async () => {
+    test("list (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new ExpressionMeasurementClient({
             maxRetries: 0,
@@ -208,7 +252,7 @@ describe("RunsClient", () => {
         }).rejects.toThrow(ExpressionMeasurement.InternalServerError);
     });
 
-    test("list (6)", async () => {
+    test("list (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new ExpressionMeasurementClient({
             maxRetries: 0,
@@ -339,6 +383,66 @@ describe("RunsClient", () => {
             .mockEndpoint()
             .get("/v1/expression/run/run_id")
             .respondWith()
+            .statusCode(402)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.runs.get({
+                runId: "run_id",
+            });
+        }).rejects.toThrow(ExpressionMeasurement.PaymentRequiredError);
+    });
+
+    test("get (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new ExpressionMeasurementClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            type: "error",
+            code: "message_invalid",
+            message: "message",
+            request_id: "request_id",
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v1/expression/run/run_id")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.runs.get({
+                runId: "run_id",
+            });
+        }).rejects.toThrow(ExpressionMeasurement.ForbiddenError);
+    });
+
+    test("get (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new ExpressionMeasurementClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            type: "error",
+            code: "message_invalid",
+            message: "message",
+            request_id: "request_id",
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v1/expression/run/run_id")
+            .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
             .build();
@@ -350,7 +454,7 @@ describe("RunsClient", () => {
         }).rejects.toThrow(ExpressionMeasurement.NotFoundError);
     });
 
-    test("get (4)", async () => {
+    test("get (6)", async () => {
         const server = mockServerPool.createServer();
         const client = new ExpressionMeasurementClient({
             maxRetries: 0,
@@ -380,7 +484,7 @@ describe("RunsClient", () => {
         }).rejects.toThrow(ExpressionMeasurement.MethodNotAllowedError);
     });
 
-    test("get (5)", async () => {
+    test("get (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new ExpressionMeasurementClient({
             maxRetries: 0,
@@ -410,7 +514,7 @@ describe("RunsClient", () => {
         }).rejects.toThrow(ExpressionMeasurement.InternalServerError);
     });
 
-    test("get (6)", async () => {
+    test("get (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new ExpressionMeasurementClient({
             maxRetries: 0,
@@ -575,6 +679,66 @@ describe("RunsClient", () => {
             .mockEndpoint()
             .get("/v1/expression/run/run_id/events")
             .respondWith()
+            .statusCode(402)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.runs.listEvents({
+                runId: "run_id",
+            });
+        }).rejects.toThrow(ExpressionMeasurement.PaymentRequiredError);
+    });
+
+    test("list-events (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new ExpressionMeasurementClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            type: "error",
+            code: "message_invalid",
+            message: "message",
+            request_id: "request_id",
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v1/expression/run/run_id/events")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.runs.listEvents({
+                runId: "run_id",
+            });
+        }).rejects.toThrow(ExpressionMeasurement.ForbiddenError);
+    });
+
+    test("list-events (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new ExpressionMeasurementClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            type: "error",
+            code: "message_invalid",
+            message: "message",
+            request_id: "request_id",
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v1/expression/run/run_id/events")
+            .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
             .build();
@@ -586,7 +750,7 @@ describe("RunsClient", () => {
         }).rejects.toThrow(ExpressionMeasurement.NotFoundError);
     });
 
-    test("list-events (5)", async () => {
+    test("list-events (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new ExpressionMeasurementClient({
             maxRetries: 0,
@@ -616,7 +780,7 @@ describe("RunsClient", () => {
         }).rejects.toThrow(ExpressionMeasurement.MethodNotAllowedError);
     });
 
-    test("list-events (6)", async () => {
+    test("list-events (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new ExpressionMeasurementClient({
             maxRetries: 0,
@@ -646,7 +810,7 @@ describe("RunsClient", () => {
         }).rejects.toThrow(ExpressionMeasurement.InternalServerError);
     });
 
-    test("list-events (7)", async () => {
+    test("list-events (9)", async () => {
         const server = mockServerPool.createServer();
         const client = new ExpressionMeasurementClient({
             maxRetries: 0,
