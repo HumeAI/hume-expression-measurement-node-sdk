@@ -13,6 +13,7 @@ export const RequestErrorCode: core.serialization.Schema<
     "audio_decode_failed",
     "image_decode_failed",
     "invalid_request",
+    "payment_required",
     "forbidden",
     "not_found",
     "method_not_allowed",
@@ -30,6 +31,7 @@ export declare namespace RequestErrorCode {
         | "audio_decode_failed"
         | "image_decode_failed"
         | "invalid_request"
+        | "payment_required"
         | "forbidden"
         | "not_found"
         | "method_not_allowed"
