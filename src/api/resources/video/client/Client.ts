@@ -82,6 +82,7 @@ export class VideoClient {
      *
      * @throws {@link ExpressionMeasurement.BadRequestError}
      * @throws {@link ExpressionMeasurement.UnauthorizedError}
+     * @throws {@link ExpressionMeasurement.PaymentRequiredError}
      * @throws {@link ExpressionMeasurement.ForbiddenError}
      * @throws {@link ExpressionMeasurement.MethodNotAllowedError}
      * @throws {@link ExpressionMeasurement.ContentTooLargeError}
@@ -175,6 +176,17 @@ export class VideoClient {
                 case 401:
                     throw new ExpressionMeasurement.UnauthorizedError(
                         serializers.AuthenticationError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 402:
+                    throw new ExpressionMeasurement.PaymentRequiredError(
+                        serializers.ErrorBody.parseOrThrow(_response.error.body, {
                             unrecognizedObjectKeys: "passthrough",
                             allowUnrecognizedUnionMembers: true,
                             allowUnrecognizedEnumValues: true,

@@ -34,6 +34,8 @@ export class RunsClient {
      *
      * @throws {@link ExpressionMeasurement.BadRequestError}
      * @throws {@link ExpressionMeasurement.UnauthorizedError}
+     * @throws {@link ExpressionMeasurement.PaymentRequiredError}
+     * @throws {@link ExpressionMeasurement.ForbiddenError}
      * @throws {@link ExpressionMeasurement.MethodNotAllowedError}
      * @throws {@link ExpressionMeasurement.InternalServerError}
      * @throws {@link ExpressionMeasurement.ServiceUnavailableError}
@@ -145,6 +147,28 @@ export class RunsClient {
                         }),
                         _response.rawResponse,
                     );
+                case 402:
+                    throw new ExpressionMeasurement.PaymentRequiredError(
+                        serializers.ErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new ExpressionMeasurement.ForbiddenError(
+                        serializers.ErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 405:
                     throw new ExpressionMeasurement.MethodNotAllowedError(
                         serializers.ErrorBody.parseOrThrow(_response.error.body, {
@@ -197,6 +221,8 @@ export class RunsClient {
      * @param {RunsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link ExpressionMeasurement.UnauthorizedError}
+     * @throws {@link ExpressionMeasurement.PaymentRequiredError}
+     * @throws {@link ExpressionMeasurement.ForbiddenError}
      * @throws {@link ExpressionMeasurement.NotFoundError}
      * @throws {@link ExpressionMeasurement.MethodNotAllowedError}
      * @throws {@link ExpressionMeasurement.InternalServerError}
@@ -271,6 +297,28 @@ export class RunsClient {
                         }),
                         _response.rawResponse,
                     );
+                case 402:
+                    throw new ExpressionMeasurement.PaymentRequiredError(
+                        serializers.ErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new ExpressionMeasurement.ForbiddenError(
+                        serializers.ErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 404:
                     throw new ExpressionMeasurement.NotFoundError(
                         serializers.ErrorBody.parseOrThrow(_response.error.body, {
@@ -335,6 +383,8 @@ export class RunsClient {
      *
      * @throws {@link ExpressionMeasurement.BadRequestError}
      * @throws {@link ExpressionMeasurement.UnauthorizedError}
+     * @throws {@link ExpressionMeasurement.PaymentRequiredError}
+     * @throws {@link ExpressionMeasurement.ForbiddenError}
      * @throws {@link ExpressionMeasurement.NotFoundError}
      * @throws {@link ExpressionMeasurement.MethodNotAllowedError}
      * @throws {@link ExpressionMeasurement.InternalServerError}
@@ -420,6 +470,28 @@ export class RunsClient {
                 case 401:
                     throw new ExpressionMeasurement.UnauthorizedError(
                         serializers.AuthenticationError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 402:
+                    throw new ExpressionMeasurement.PaymentRequiredError(
+                        serializers.ErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new ExpressionMeasurement.ForbiddenError(
+                        serializers.ErrorBody.parseOrThrow(_response.error.body, {
                             unrecognizedObjectKeys: "passthrough",
                             allowUnrecognizedUnionMembers: true,
                             allowUnrecognizedEnumValues: true,
