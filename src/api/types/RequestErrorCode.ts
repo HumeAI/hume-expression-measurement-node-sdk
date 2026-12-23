@@ -13,9 +13,13 @@
  * - `image_decode_failed`: an image could not be decoded. Video only.
  * - `invalid_request`: a query parameter has a value the endpoint does not accept, or `cursor` is not one the endpoint issued. Run endpoints only.
  *
+ * **`402 Payment Required`**
+ *
+ * - `payment_required`: your organization has no payment method on file, has an unpaid invoice, or has used up its prepaid credits. An admin of your organization can add a payment method, or pay the invoice on the billing page, in the Hume Cloud portal; then retry the request. On the file endpoints for any of these; on the run endpoints only for an unpaid invoice, which closes the organization's runs to it until paid.
+ *
  * **`403 Forbidden`**
  *
- * - `forbidden`: your organization is not permitted to use this endpoint. Contact support. File endpoints only.
+ * - `forbidden`: your API key or access token lacks the scope this endpoint requires, which `message` names; use a credential granted that scope. On the file endpoints, also sent when your organization is not permitted to use this endpoint; contact support.
  *
  * **`404 Not Found`**
  *
@@ -48,6 +52,7 @@ export const RequestErrorCode = {
     AudioDecodeFailed: "audio_decode_failed",
     ImageDecodeFailed: "image_decode_failed",
     InvalidRequest: "invalid_request",
+    PaymentRequired: "payment_required",
     Forbidden: "forbidden",
     NotFound: "not_found",
     MethodNotAllowed: "method_not_allowed",
